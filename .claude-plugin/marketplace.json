@@ -1,0 +1,14 @@
+{
+  "name": "arconte-skills-manager",
+  "owner": {
+    "name": "ARCONTE"
+  },
+  "plugins": [
+    {
+      "name": "arconte-skills-manager",
+      "source": "./",
+      "description": "Una sola carpeta de skills para cuatro arneses y un catálogo de herramientas que se regenera solo.",
+      "category": "productivity"
+    }
+  ]
+}

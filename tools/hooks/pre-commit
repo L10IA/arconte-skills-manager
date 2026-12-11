@@ -1,0 +1,29 @@
+#!/bin/sh
+# Hook pre-commit de ARCONTE Skills Manager: bloquea el commit si hay secretos o datos personales.
+# Activación (una vez por clon):   git config core.hooksPath tools/hooks
+# Términos privados (opcional):     exporta ASM_PRIVATE_TERMS con la ruta a un archivo FUERA del repo.
+set -e
+root=$(git rev-parse --show-toplevel)
+
+py=""
+for c in python3 python py; do
+  if command -v "$c" >/dev/null 2>&1 && "$c" -c 'import sys; sys.exit(sys.version_info < (3, 11))' >/dev/null 2>&1; then
+    py="$c"
+    break
+  fi
+done
+if [ -z "$py" ]; then
+  echo "pre-commit: se necesita Python 3.11+ para la auditoría de seguridad." >&2
+  exit 1
+fi
+
+if ! "$py" "$root/tools/security_audit.py"; then
+  echo "pre-commit: la auditoría de seguridad encontró problemas. Corrígelos antes de hacer commit." >&2
+  exit 1
+fi
+
+if command -v gitleaks >/dev/null 2>&1; then
+  gitleaks git --pre-commit --staged --redact --no-banner "$root"
+else
+  echo "pre-commit: gitleaks no está instalado; solo se ejecutó la auditoría propia." >&2
+fi

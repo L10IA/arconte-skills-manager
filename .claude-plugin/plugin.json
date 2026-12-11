@@ -1,0 +1,11 @@
+{
+  "name": "arconte-skills-manager",
+  "displayName": "ARCONTE Skills Manager",
+  "version": "1.0.0",
+  "description": "Una sola carpeta de skills para Claude Code, Codex, OpenCode y Antigravity, y un catálogo de skills, plugins y MCP con categorías y tags que se regenera solo.",
+  "author": {
+    "name": "ARCONTE"
+  },
+  "license": "MIT",
+  "keywords": ["skills", "catalog", "mcp", "plugins", "agents"]
+}

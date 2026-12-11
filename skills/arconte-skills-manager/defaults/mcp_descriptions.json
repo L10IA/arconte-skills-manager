@@ -1,0 +1,19 @@
+{
+  "supabase": "Proyectos de Supabase: base de datos, SQL, auth, edge functions y logs",
+  "openaiDeveloperDocs": "Búsqueda y lectura de la documentación de OpenAI",
+  "hf-mcp-server": "Hugging Face Hub: buscar modelos, datasets, Spaces y papers",
+  "cua-computer-use": "Control del escritorio (cua-driver): capturas, clics, teclado, apps, ventanas y navegador",
+  "node_repl": "REPL de Node.js persistente para ejecutar JavaScript",
+  "rea": "Ingeniería inversa: binarios, apps Electron/JS, Android, Frida, rizin, comparación de versiones",
+  "shadcn": "Registros de componentes shadcn/ui: buscar, ver ejemplos y comando de instalación",
+  "n8n-mcp": "Documentación de n8n: nodos, plantillas y validación de workflows",
+  "screenpipe": "Historial de pantalla y audio: búsqueda de contenido, reuniones, capturas y pipes",
+  "windows-mcp": "Control de Windows: apps, clics, escritura, PowerShell, registro, portapapeles y capturas",
+  "chrome-devtools": "Chrome DevTools: depurar páginas, consola, red, rendimiento y capturas",
+  "sage": "Sage: detección y respuesta de seguridad para las acciones del agente",
+  "elevenlabs": "ElevenLabs: voz, música, imágenes y vídeo generados; agentes de voz",
+  "higgsfield": "Higgsfield: generación de imagen y vídeo, presets, edición y 3D",
+  "github": "GitHub: repositorios, issues, pull requests y acciones",
+  "playwright": "Playwright: automatizar un navegador (navegar, clicar, rellenar, capturar)",
+  "context7": "Context7: documentación actualizada de librerías y frameworks"
+}

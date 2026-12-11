@@ -1,0 +1,14 @@
+{
+  "_comment": "Configuración personal de ARCONTE Skills Manager. Vive en ~/.agents/skills-manager/config.json y nunca se sube al repositorio. Todas las claves son opcionales.",
+  "autorefresh_minutes": 2,
+  "mirror_claude_plugins": [],
+  "duplicate_aliases": {},
+  "categories": {
+    "order": [],
+    "overrides": {},
+    "plugin_categories": {},
+    "rules": []
+  },
+  "tags": {},
+  "mcp_descriptions": {}
+}

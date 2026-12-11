@@ -1,0 +1,23 @@
+{
+  "name": "arconte-skills-manager",
+  "version": "1.0.0",
+  "description": "Una sola carpeta de skills para Claude Code, Codex, OpenCode y Antigravity, y un catálogo de skills, plugins y MCP que se regenera solo.",
+  "author": {
+    "name": "ARCONTE"
+  },
+  "license": "MIT",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "ARCONTE Skills Manager",
+    "shortDescription": "Skills centralizadas y catálogo de herramientas",
+    "longDescription": "Mantiene una sola carpeta de skills compartida por Claude Code, Codex, OpenCode y Antigravity, retira copias duplicadas con backup y genera un catálogo de skills, plugins y MCP con categorías y tags que los agentes consultan antes de elegir herramienta. Se actualiza solo cuando cambia algo.",
+    "developerName": "ARCONTE",
+    "category": "Productivity",
+    "capabilities": ["Centralizar skills", "Catálogo de herramientas", "Actualización automática"],
+    "defaultPrompt": [
+      "Instala ARCONTE Skills Manager y centraliza mis skills.",
+      "¿Qué herramientas tengo para editar vídeo?",
+      "Actualiza mis skills y regenera el catálogo."
+    ]
+  }
+}

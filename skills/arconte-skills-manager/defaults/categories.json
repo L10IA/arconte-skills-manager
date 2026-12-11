@@ -1,0 +1,51 @@
+{
+  "_comment": "Categorías del catálogo. Orden de evaluación: overrides por id, categoría del plugin de origen, reglas 'id' (regex sobre el id), reglas 'author' (regex sobre el autor del frontmatter) y reglas 'text' (regex sobre id + descripción en minúsculas). Lo que no encaja va a 'Otros'. Amplía o corrige en ~/.agents/skills-manager/config.json, no aquí.",
+  "order": [
+    "Vídeo, audio y multimedia", "Diseño web y UI", "Animación web", "Imagen y gráficos",
+    "Marketing y growth", "Redes sociales y contenido", "Documentos y oficina",
+    "Desarrollo y flujo de trabajo", "Seguridad", "Automatización (n8n)",
+    "Investigación, literatura y escritura científica", "Datos, estadística y ML",
+    "Biología, química y medicina", "Física, ingeniería y materiales",
+    "Escritura creativa y worldbuilding", "Juegos", "Agentes, navegador y productividad", "Otros"
+  ],
+  "overrides": {
+    "arconte-skills-manager": "Agentes, navegador y productividad",
+    "audio-design": "Juegos",
+    "pixel-art": "Juegos",
+    "security-review": "Seguridad",
+    "scientific-schematics": "Investigación, literatura y escritura científica",
+    "scientific-visualization": "Datos, estadística y ML",
+    "markdown-mermaid-writing": "Documentos y oficina",
+    "market-research-reports": "Investigación, literatura y escritura científica",
+    "uncertainty-and-units": "Física, ingeniería y materiales",
+    "deep-research": "Investigación, literatura y escritura científica",
+    "creative-ideation": "Escritura creativa y worldbuilding",
+    "draw-your-font": "Imagen y gráficos",
+    "figma": "Vídeo, audio y multimedia",
+    "youtube-thumbnail": "Redes sociales y contenido"
+  },
+  "plugin_categories": {
+    "marketing-skills@marketingskills": "Marketing y growth",
+    "social-media-skills@social-media-skills": "Redes sociales y contenido"
+  },
+  "rules": [
+    {"category": "Automatización (n8n)", "id": ["^n8n-", "^using-n8n"]},
+    {"category": "Animación web", "id": ["^gsap-"]},
+    {"category": "Vídeo, audio y multimedia", "id": ["hyperframes", "video", "reel", "caption", "^motion-graphics$", "^slideshow$", "talking-head", "^style-sampling$", "^faceless", "^media-use$", "^sound-design$"], "text": ["hyperframes"]},
+    {"category": "Diseño web y UI", "id": ["taste", "^minimalist-ui$", "brutalist", "^high-end-visual", "^image-to-code$", "^imagegen-frontend", "^redesign-", "^stitch-", "^shadcn$", "^react-bits$", "^awwwards", "^auteur$", "^web-design-guidelines$", "^vercel-react", "^canvas-design$", "^brandkit$", "^pretext$"]},
+    {"category": "Imagen y gráficos", "id": ["^generate-image$", "^image$", "^infographics$", "^meme-generation$", "^hatch-pet$"]},
+    {"category": "Documentos y oficina", "id": ["^docx$", "^pdf$", "^pptx$", "^xlsx$", "^docs$", "^google-workspace$", "^markitdown$", "^liteparse$"]},
+    {"category": "Seguridad", "id": ["strix", "pentest", "penetration", "owasp", "vulnerab", "security-testing", "security-scanning"]},
+    {"category": "Desarrollo y flujo de trabajo", "id": ["^architecture-decision-records$", "^blueprint$", "^change-impact$", "^codebase-onboarding$", "^coding-standards$", "^context-and-decisions$", "^documentation-lookup$", "^e2e-testing$", "^eval-harness$", "^intent-driven-development$", "^iterative-retrieval$", "^plan-orchestrate$", "^product-capability$", "^production-audit$", "^santa-method$", "^search-first$", "^tdd-workflow$", "^verification-loop$", "^diagnosing-bugs$", "^supabase", "^playwright-cli$", "^context7", "^find-skills$", "^skill-creator$", "^claude-", "^grill-me$", "^writing-guidelines$", "^full-output-enforcement$", "^modal$", "^optimize-for-gpu$", "^pi-agent$", "^reverse-engineer-anything$"]},
+    {"category": "Escritura creativa y worldbuilding", "id": ["^belief-systems$", "^cliche-transcendence$", "^conlang$", "^governance-systems$", "^joke-engineering$", "^language-evolution$", "^memetic-depth$", "^multi-order-evolution$", "^systemic-worldbuilding$"]},
+    {"category": "Juegos", "id": ["^game-feel$", "^procedural-gen$", "^ai-behavior-trees"]},
+    {"category": "Agentes, navegador y productividad", "id": ["browser", "^computer-use$", "^cua-driver$", "^morning$", "^import-memory$"]},
+    {"category": "Investigación, literatura y escritura científica", "id": ["^literature-review$", "^paper-lookup$", "^paperclip$", "^paperzilla$", "^bgpt-", "^citation-management$", "^peer-review$", "^scientific-writing$", "^research-", "^venue-templates$", "posters$", "^scientific-slides$", "^scholar-evaluation$", "^hypothesis-generation$", "^hypogenic$", "^scientific-brainstorming$", "^scientific-critical-thinking$", "^exa-search$", "^parallel-web$", "^open-notebook$", "^pyzotero$", "^consciousness-council$", "^what-if-oracle$", "^dhdna-profiler$", "^arbor$", "^autoskill$", "^database-lookup$"]},
+    {"category": "Datos, estadística y ML", "id": ["^statistical-", "^statsmodels$", "^pymc$", "^scikit-learn$", "^scikit-survival$", "^shap$", "^umap-learn$", "^polars$", "^dask$", "^vaex$", "^zarr-python$", "^matplotlib$", "^seaborn$", "^exploratory-data-analysis$", "^timesfm", "^aeon$", "^networkx$", "^sympy$", "^simpy$", "^pymoo$", "^stable-baselines3$", "^pufferlib$", "^pytorch-lightning$", "^transformers$", "^torch-geometric$", "^hugging-science$", "^get-available-resources$", "^experimental-design$", "^matlab$", "^usfiscaldata$"]},
+    {"category": "Física, ingeniería y materiales", "id": ["^astropy$", "^qiskit$", "^cirq$", "^pennylane$", "^qutip$", "^pymatgen$", "^pycalphad$", "^cantera$", "^fluidsim$", "^pybamm$", "^openpiv$", "^lab-hardware-cad$", "^geomaster$", "^geopandas$", "^marine-carbonate", "^fictiv$"]},
+    {"category": "Biología, química y medicina", "author": ["k-dense"]},
+    {"category": "Marketing y growth", "text": ["marketing", "\\bseo\\b", "conversion rate", "pricing", "copywriting", "landing page", "ad campaign", "cold email"]},
+    {"category": "Redes sociales y contenido", "text": ["linkedin", "instagram", "tiktok", "social media"]},
+    {"category": "Biología, química y medicina", "text": ["\\bgenes?\\b", "protein", "molec", "clinical", "single-cell", "genom", "chemi", "drug", "\\brna\\b", "\\bdna\\b", "microbio", "neuro", "patholog", "biolog", "medical", "assay"]}
+  ]
+}
