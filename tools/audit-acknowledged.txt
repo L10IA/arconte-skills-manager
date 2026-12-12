@@ -1,0 +1,3 @@
+# Commits ya publicados cuyo autor o committer no usa un correo noreply y se ha revisado y aceptado.
+# Formato: SHA completo, espacio, motivo. Añadir aquí un commit nuevo exige revisarlo antes; lo normal es corregir el autor.
+f84a0b380a2cbdf126993e99d5434d125d50df71 Fusión del PR #1 hecha por GitHub con el correo de la cuenta: una dirección de reenvío, sin acceso a nada. Riesgo bajo aceptado; no se reescribe el historial publicado.

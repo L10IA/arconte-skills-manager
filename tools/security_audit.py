@@ -52,6 +52,11 @@ INTERNAL = {
     # Concatenado para que este archivo no coincida consigo mismo.
     "carpeta de secretos": r"\." + "secrets/",
 }
+# Correos de autor y committer que no exponen a nadie. Cualquier otro en el historial es un hallazgo crítico.
+SAFE_EMAIL = re.compile(r"(@users\.noreply\.github\.com|\.invalid|^noreply@github\.com|^no-?reply@[a-z0-9.-]+)$", re.I)
+# Commits ya publicados con un autor revisado y aceptado (SHA completo y motivo). Ver SECURITY.md.
+ACKNOWLEDGED = os.path.join(os.path.dirname(os.path.abspath(__file__)), "audit-acknowledged.txt")
+
 DANGEROUS = re.compile(r"(^|/)(\.env(\..*)?|.*\.(pem|key|p12|pfx|jks|map)|credentials\.json|service-account.*\.json|"
                        r"\.secrets|secrets|\.claude/settings\.json|sessions|node_modules|__pycache__|\.venv|venv)$")
 
@@ -137,6 +142,22 @@ def main():
         if private:
             scan_text("historial", hist.lower(), {k: v.lower() for k, v in private.items()}, findings, "CRITICAL",
                       "Historial de git")
+        # Autores y committers: solo direcciones que no exponen a nadie (noreply).
+        acknowledged = set()
+        if os.path.isfile(ACKNOWLEDGED):
+            with open(ACKNOWLEDGED, encoding="utf-8") as fh:
+                acknowledged = {l.split()[0] for l in fh if l.strip() and not l.startswith("#")}
+        log = subprocess.run([git, "-C", ROOT, "log", "--all", "--format=%H%x09%ae%x09%ce"],
+                             capture_output=True, text=True, encoding="utf-8", errors="replace").stdout
+        for line in log.splitlines():
+            sha, *emails = line.split("\t")
+            for role, email in zip(("autor", "committer"), emails):
+                if email and not SAFE_EMAIL.search(email):
+                    if sha in acknowledged:
+                        findings.append(("INFO", "Historial de git", sha[:7], f"{role} reconocido en audit-acknowledged.txt"))
+                    else:
+                        findings.append(("CRITICAL", "Historial de git", sha[:7],
+                                         f"{role} con correo que no es noreply: {mask(email)}"))
         hist_hits = len(findings) - before
     else:
         hist_hits = None

@@ -48,7 +48,22 @@ Si tienes `gitleaks` instalado, lo ejecuta además sobre el historial y sobre el
 
 El archivo de términos privados contiene un término por línea: tu nombre, tu usuario del sistema, tus correos, tu empresa, el nombre del equipo… Debe estar **fuera** del repo; el script se niega a leerlo si está dentro. Los hallazgos se muestran truncados.
 
-Antes de publicar, comprueba también que el autor de los commits no expone tu correo (`git log --format='%an <%ae>'`).
+La auditoría también revisa el **autor y el committer de cada commit**. Solo admite direcciones que no exponen a nadie: `…@users.noreply.github.com`, `noreply@github.com`, `noreply@…` y dominios `.invalid`. Cualquier otra es un hallazgo crítico.
+
+Un commit ya publicado que se haya revisado y aceptado, para no reescribir el historial, se anota con su SHA completo y el motivo en `tools/audit-acknowledged.txt`. Lo normal es corregir el autor antes de publicar, no añadir excepciones.
+
+### Fusionar pull requests sin exponer el correo
+
+Al fusionar desde GitHub, el commit resultante lleva como autor el correo de tu cuenta. Para evitarlo:
+
+1. En GitHub → Settings → Emails, activa **Keep my email addresses private** y **Block command line pushes that expose my email**.
+2. Fusiona indicando tu dirección noreply como autora:
+
+   ```bash
+   gh pr merge <número> --squash --delete-branch --author-email "<id>+<usuario>@users.noreply.github.com"
+   ```
+
+   Tu dirección noreply aparece en GitHub → Settings → Emails.
 
 ## Protecciones del repositorio
 
