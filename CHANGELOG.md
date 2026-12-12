@@ -8,7 +8,12 @@
 - Configuración personal separada del repo.
 - Manifiestos de plugin para Claude Code, Codex y Antigravity. La instalación por marketplace de Claude Code y Codex está probada contra el repo publicado.
 - README en español e inglés (`README.en.md`).
-- Seguridad: auditoría propia de 7 categorías, hook `pre-commit`, CI con gitleaks verificado, acciones fijadas por SHA y Dependabot.
+- Seguridad:
+  - Auditoría propia de 7 categorías.
+  - Control de autores y committers: solo se admiten correos noreply, con una lista de excepciones revisadas.
+  - Hook `pre-commit`.
+  - CI con gitleaks verificado y acciones fijadas por SHA.
+  - Dependabot.
 - Rendimiento:
   - Caché de comparaciones por firma de metadatos.
   - Las copias del arnés se mueven antes de compararlas, así que las bloqueadas no se leen.
