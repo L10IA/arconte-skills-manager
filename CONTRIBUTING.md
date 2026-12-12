@@ -40,4 +40,4 @@ La CI ejecuta lo mismo en Windows, macOS y Linux, con `gitleaks` sobre todo el h
 git config user.email "<id>+<usuario>@users.noreply.github.com"
 ```
 
-Quien mantiene el repo fusiona con `gh pr merge --squash --author-email "<noreply>"`, como se explica en [SECURITY.md](SECURITY.md).
+Quien mantiene el repo fusiona con `gh pr merge <número> --rebase --delete-branch`, que conserva el autor de cada commit, como se explica en [SECURITY.md](SECURITY.md).
