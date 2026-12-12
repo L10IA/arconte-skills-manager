@@ -6,7 +6,9 @@
 - Catálogo `TOOLS.md`, `SKILLS.md`, `TAGS.md`, `INVENTARIO.md` y `tools.json` con categorías y tags.
 - Actualización automática sin red mediante una huella, con espera a que terminen las instalaciones en curso.
 - Configuración personal separada del repo.
-- Manifiestos de plugin para Claude Code, Codex y Antigravity.
+- Manifiestos de plugin para Claude Code, Codex y Antigravity. La instalación por marketplace de Claude Code y Codex está probada contra el repo publicado.
+- README en español e inglés (`README.en.md`).
+- Seguridad: auditoría propia de 7 categorías, hook `pre-commit`, CI con gitleaks verificado, acciones fijadas por SHA y Dependabot.
 - Rendimiento:
   - Caché de comparaciones por firma de metadatos.
   - Las copias del arnés se mueven antes de compararlas, así que las bloqueadas no se leen.
