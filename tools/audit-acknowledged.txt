@@ -1,3 +1,5 @@
 # Commits ya publicados cuyo autor o committer no usa un correo noreply y se ha revisado y aceptado.
 # Formato: SHA completo, espacio, motivo. Añadir aquí un commit nuevo exige revisarlo antes; lo normal es corregir el autor.
-f84a0b380a2cbdf126993e99d5434d125d50df71 Fusión del PR #1 hecha por GitHub con el correo de la cuenta: una dirección de reenvío, sin acceso a nada. Riesgo bajo aceptado; no se reescribe el historial publicado.
+f84a0b380a2cbdf126993e99d5434d125d50df71 Fusión (squash) del PR #1 hecha por GitHub: autor con el correo de la cuenta, una dirección de reenvío sin acceso a nada. Riesgo bajo aceptado; no se reescribe el historial publicado.
+c59c0cbb92bcf3dca76d1a0c71a5c9752acbc6a6 Fusión (rebase) del PR #2: GitHub puso como committer la misma dirección de reenvío. Riesgo bajo aceptado.
+d84859a7d8eb212d391452fa102239d8a2c7a779 Fusión (rebase) del PR #2: mismo caso que el anterior. Riesgo bajo aceptado.
