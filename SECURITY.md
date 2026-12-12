@@ -54,17 +54,20 @@ Un commit ya publicado que se haya revisado y aceptado, para no reescribir el hi
 
 ### Fusionar pull requests sin exponer el correo
 
-Cuando GitHub crea un commit al fusionar (squash o merge commit), le pone como autor el correo principal de tu cuenta. Para evitarlo:
+Al fusionar, GitHub escribe en el commit el correo principal de tu cuenta, sea cual sea el método:
 
-1. **Fusiona con rebase**, que conserva el autor original de cada commit. GitHub solo figura como committer, con `noreply@github.com`:
+| Método | Dónde aparece tu correo |
+|---|---|
+| Squash o merge commit | Autor |
+| Rebase | Committer |
+| `--squash --author-email <noreply>` | GitHub rechaza la dirección noreply ("Invalid email address") si no tienes activado el correo privado |
 
-   ```bash
-   gh pr merge <número> --rebase --delete-branch
-   ```
+La única solución es la de tu cuenta. **Antes de fusionar nada**, entra en GitHub → Settings → Emails y activa:
 
-2. En GitHub → Settings → Emails, activa **Keep my email addresses private** y **Block command line pushes that expose my email**. Con eso, las fusiones hechas desde la web usan tu dirección noreply.
+- **Keep my email addresses private**: GitHub usará tu dirección noreply en todas las operaciones que hace por ti, incluidas las fusiones.
+- **Block command line pushes that expose my email**.
 
-`gh pr merge --squash --author-email <noreply>` no sirve como sustituto: GitHub rechazó la dirección noreply ("Invalid email address") mientras la opción de correo privado estaba desactivada.
+Después, fusiona con `gh pr merge <número> --squash --delete-branch`. La auditoría de la CI falla si algún commit vuelve a llevar un correo que no sea noreply.
 
 ## Protecciones del repositorio
 
