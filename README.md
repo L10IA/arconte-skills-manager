@@ -1,5 +1,11 @@
 # ARCONTE Skills Manager
 
+[![CI](https://github.com/L10IA/arconte-skills-manager/actions/workflows/ci.yml/badge.svg)](https://github.com/L10IA/arconte-skills-manager/actions/workflows/ci.yml)
+[![Licencia: MIT](https://img.shields.io/badge/licencia-MIT-blue.svg)](LICENSE)
+![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg)
+
+[English](README.en.md) · **Español**
+
 Una sola carpeta de skills para **Claude Code, Codex, OpenCode y Antigravity**, y un catálogo de skills, plugins y MCP que los agentes leen antes de elegir herramienta. El catálogo se regenera solo cuando instalas o quitas algo.
 
 ## Qué resuelve
@@ -22,7 +28,7 @@ Cada arnés guarda sus skills en una carpeta distinta. Al instalar skills en var
 ## Instalación
 
 ```bash
-git clone <url-del-repo> arconte-skills-manager
+git clone https://github.com/L10IA/arconte-skills-manager.git
 cd arconte-skills-manager
 python install.py
 ```
@@ -55,14 +61,15 @@ El repo trae los manifiestos que esperan los marketplaces:
 | Antigravity | `plugin.json` |
 | OpenCode | No usa manifiesto: lee `~/.agents/skills` directamente |
 
-Instalación desde el marketplace del repo (sustituye `<owner>/<repo>`):
+Instalación desde el marketplace del repo:
 
 ```text
 # Claude Code
-/plugin install arconte-skills-manager --marketplace <owner>/<repo>
+claude plugin marketplace add L10IA/arconte-skills-manager
+claude plugin install arconte-skills-manager@arconte-skills-manager
 
 # Codex
-codex plugin marketplace add https://github.com/<owner>/<repo>
+codex plugin marketplace add https://github.com/L10IA/arconte-skills-manager
 codex plugin add arconte-skills-manager
 ```
 

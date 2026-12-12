@@ -3,7 +3,7 @@
 ## Preparar el entorno
 
 ```bash
-git clone <url-del-repo> arconte-skills-manager
+git clone https://github.com/L10IA/arconte-skills-manager.git
 cd arconte-skills-manager
 git config core.hooksPath tools/hooks   # activa el hook de seguridad
 python -m unittest discover -s tests -v
