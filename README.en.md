@@ -8,6 +8,8 @@
 
 One skills folder for **Claude Code, Codex, OpenCode and Antigravity**, plus a catalog of skills, plugins and MCP servers that agents read before picking a tool. The catalog regenerates itself whenever you install or remove something.
 
+> You can also use [ARCONTE](https://getarconte.com/en/), a free, open-source Windows app that puts those same agents to work on your project at the same time ([code](https://github.com/L10IA/ARCONTE)).
+
 > The tool's messages, the generated catalog and the detailed docs (`docs/METODO.md`, `SECURITY.md`) are in Spanish. The code is plain Python, so translating them is straightforward; contributions are welcome.
 
 ## The problem
