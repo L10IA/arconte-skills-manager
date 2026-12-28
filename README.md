@@ -8,6 +8,8 @@
 
 Una sola carpeta de skills para **Claude Code, Codex, OpenCode y Antigravity**, y un catálogo de skills, plugins y MCP que los agentes leen antes de elegir herramienta. El catálogo se regenera solo cuando instalas o quitas algo.
 
+> También puedes usar [ARCONTE](https://getarconte.com/), un programa gratis y de código abierto para Windows que pone a esos mismos agentes a trabajar a la vez en tu proyecto ([código](https://github.com/L10IA/ARCONTE)).
+
 ## Qué resuelve
 
 Cada arnés guarda sus skills en una carpeta distinta. Al instalar skills en varios arneses acabas con tres o cuatro copias de cada una, versiones que no coinciden y agentes que gastan miles de tokens probando herramientas para saber cuáles existen.
